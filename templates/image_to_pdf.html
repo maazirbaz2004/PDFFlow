@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-10">
+        <span class="bg-blue-100 text-blue-700 text-xs font-bold uppercase px-3 py-1 rounded-full">Fast Conversion</span>
+        <h1 class="text-4xl font-extrabold text-slate-900 mt-4 mb-2">Convert Images to PDF</h1>
+        <p class="text-slate-600">Turn your JPG, PNG, or BMP images into a professional PDF document.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+        <form action="/api/image-to-pdf" method="POST" enctype="multipart/form-data" id="upload-form">
+            
+            <div id="drop-zone" class="m-6 border-2 border-dashed border-blue-200 rounded-2xl py-16 px-4 transition-all flex flex-col items-center justify-center group cursor-pointer hover:border-blue-400 hover:bg-blue-50/30">
+                <input type="file" name="images" id="file-input" class="hidden" accept="image/*" multiple>
+                
+                <div class="bg-blue-600 text-white p-4 rounded-2xl mb-4 shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                
+                <h2 class="text-xl font-bold text-slate-800">Choose Images</h2>
+                <p class="text-slate-500 text-sm mt-1">PNG, JPG, or WebP up to 20MB each</p>
+            </div>
+
+            <div id="preview-container" class="hidden px-8 pb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest">Selected Images</h3>
+                    <button type="button" onclick="resetFiles()" class="text-xs text-red-500 hover:underline font-semibold">Clear All</button>
+                </div>
+                
+                <div id="image-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"></div>
+                
+                <button type="submit" class="w-full mt-10 bg-slate-900 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-xl flex items-center justify-center gap-3">
+                    Convert to PDF
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+            </div>
+        </form>
+        <div id="loading-state" class="hidden py-24 text-center">
+            <div class="relative inline-block">
+                <div class="w-16 h-16 border-4 border-blue-100 border-t-blue-600 rounded-full animate-spin"></div>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mt-6">Generating PDF...</h3>
+            <p class="text-slate-500">We are stitching your images together.</p>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

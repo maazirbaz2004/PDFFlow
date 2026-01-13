@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-10">
+        <span class="bg-amber-100 text-amber-700 text-xs font-bold uppercase px-3 py-1 rounded-full">Orientation Fix</span>
+        <h1 class="text-4xl font-extrabold text-slate-900 mt-4 mb-2">Rotate PDF</h1>
+        <p class="text-slate-600">Correct the orientation of your PDF pages instantly.</p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+        <form action="/api/rotate-pdf" method="POST" enctype="multipart/form-data" id="upload-form">
+            
+            <div class="px-8 pt-10">
+    <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 text-center md:text-left">Choose Rotation</label>
+    
+    <div class="grid grid-cols-3 gap-4 max-w-2xl">
+        <label class="relative cursor-pointer">
+            <input type="radio" name="rotation" value="90" class="peer hidden" checked>
+            <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-600 hover:bg-white shadow-sm">
+                <svg class="w-6 h-6 mb-2 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span class="text-xs font-bold">90° CW</span>
+            </div>
+        </label>
+
+        <label class="relative cursor-pointer">
+            <input type="radio" name="rotation" value="180" class="peer hidden">
+            <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-600 hover:bg-white shadow-sm">
+                <svg class="w-6 h-6 mb-2 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span class="text-xs font-bold">180° Flip</span>
+            </div>
+        </label>
+
+        <label class="relative cursor-pointer">
+            <input type="radio" name="rotation" value="270" class="peer hidden">
+            <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-500 transition-all peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-600 hover:bg-white shadow-sm">
+                <svg class="w-6 h-6 mb-2 -rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span class="text-xs font-bold">90° CCW</span>
+            </div>
+        </label>
+    </div>
+</div>
+
+            <div id="drop-zone" class="m-6 border-2 border-dashed border-amber-200 rounded-2xl py-16 px-4 transition-all flex flex-col items-center justify-center group cursor-pointer hover:border-amber-400 hover:bg-amber-50/30">
+                <input type="file" name="images" id="file-input" class="hidden" accept=".pdf">
+                
+                <div class="bg-amber-500 text-white p-4 rounded-2xl mb-4 shadow-lg shadow-amber-200 group-hover:rotate-12 transition-transform">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </div>
+                
+                <h2 class="text-xl font-bold text-slate-800">Select PDF</h2>
+                <p class="text-slate-500 text-sm mt-1">Files are rotated page-by-page</p>
+            </div>
+
+            <div id="preview-container" class="hidden px-8 pb-8">
+                <div id="image-grid" class="mb-6"></div>
+                <button type="submit" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold text-lg hover:bg-amber-600 transition-all shadow-xl">
+                    Rotate and Download
+                </button>
+            </div>
+        </form>
+
+        <div id="loading-state" class="hidden py-24 text-center">
+            <div class="w-16 h-16 border-4 border-amber-100 border-t-amber-600 rounded-full animate-spin mx-auto"></div>
+            <h3 class="text-xl font-bold text-slate-800 mt-6">Rotating Pages...</h3>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
